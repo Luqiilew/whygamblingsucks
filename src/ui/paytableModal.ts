@@ -49,6 +49,7 @@ export function createGenericPaytableModal(
   overlay.className = 'modal-backdrop';
   overlay.setAttribute('role', 'dialog');
   overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('data-testid', 'paytable-modal');
   overlay.hidden = true;
 
   const cardsHtml = config.cards
@@ -83,7 +84,7 @@ export function createGenericPaytableModal(
   const extraHtml =
     config.extraSectionTitle && config.extraItems && config.extraItems.length > 0
       ? `
-        <section class="jackpot-odds-section">
+        <section class="jackpot-odds-section" data-testid="paytable-jackpot-odds">
           <h3>${config.extraSectionTitle}</h3>
           <div class="jackpot-odds-grid">
             ${config.extraItems
@@ -101,16 +102,16 @@ export function createGenericPaytableModal(
       : '';
 
   overlay.innerHTML = `
-    <div class="modal-dialog">
+    <div class="modal-dialog" data-testid="paytable-dialog">
       <div class="modal-header">
         <div>
-          <h2>${config.title}</h2>
-          <p class="modal-subtitle">${config.subtitleHtml}</p>
+          <h2 data-testid="paytable-title">${config.title}</h2>
+          <p class="modal-subtitle" data-testid="paytable-subtitle">${config.subtitleHtml}</p>
         </div>
-        <button type="button" class="modal-close" aria-label="Close Real Odds modal">&times;</button>
+        <button type="button" class="modal-close" data-testid="paytable-close-btn" aria-label="Close Real Odds modal">&times;</button>
       </div>
       <div class="modal-body">
-        <div class="odds-grid">
+        <div class="odds-grid" data-testid="paytable-odds-grid">
           ${cardsHtml}
         </div>
         ${extraHtml}

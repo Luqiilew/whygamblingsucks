@@ -702,29 +702,29 @@ export function createBooksView(host: GameHost, modalRoot: HTMLElement): GameVie
         ).join('');
 
       container.innerHTML = `
-        <div class="machine-cabinet game-cabinet-books">
-          <div class="machine-status-bar" data-bk-status-bar>
-            <span class="status-message" data-bk-status>9 fixed paylines · Land 3+ Golden Books for 10 Free Spins with Expanding Symbol</span>
-            <span class="last-win tabular-nums" data-bk-last-win></span>
+        <div class="machine-cabinet game-cabinet-books" data-testid="books-cabinet">
+          <div class="machine-status-bar" data-bk-status-bar data-testid="books-status-bar">
+            <span class="status-message" data-bk-status data-testid="books-status">9 fixed paylines · Land 3+ Golden Books for 10 Free Spins with Expanding Symbol</span>
+            <span class="last-win tabular-nums" data-bk-last-win data-testid="books-last-win"></span>
           </div>
 
-          <div class="books-fs-banner" data-bk-fs-banner hidden></div>
+          <div class="books-fs-banner" data-bk-fs-banner data-testid="books-fs-banner" hidden></div>
 
           <div class="reel-stage">
             <div class="payline-markers payline-markers-left payline-markers-9" aria-hidden="true">${markersHtml('left')}</div>
             <div class="reel-viewport">
-              <div class="reel-grid" data-bk-grid role="grid" aria-label="5 by 3 Books slot reels"></div>
+              <div class="reel-grid" data-bk-grid data-testid="books-reel-grid" role="grid" aria-label="5 by 3 Books slot reels"></div>
               <svg class="payline-overlay" viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true" data-bk-svg></svg>
-              <div class="books-bonus-overlay" data-bk-bonus-overlay hidden>
+              <div class="books-bonus-overlay" data-bk-bonus-overlay data-testid="books-bonus-overlay" hidden>
                 <div class="books-bonus-card">
                   <span class="books-bonus-kicker" data-bk-bonus-kicker>3+ GOLDEN BOOKS TRIGGERED</span>
                   <h3 class="books-bonus-title" data-bk-bonus-title>10 FREE SPINS WON!</h3>
                   <div class="books-bonus-sym-wrap" data-bk-bonus-sym></div>
                   <p class="books-bonus-desc"><strong data-bk-bonus-name></strong></p>
-                  <button type="button" class="btn btn-spin" data-bk-bonus-start>OPEN BOOK &amp; START BONUS</button>
+                  <button type="button" class="btn btn-spin" data-bk-bonus-start data-testid="books-bonus-start-btn">OPEN BOOK &amp; START BONUS</button>
                 </div>
               </div>
-              <div class="jackpot-banner" data-bk-jp-banner hidden>
+              <div class="jackpot-banner" data-bk-jp-banner data-testid="books-jackpot-banner" hidden>
                 <div class="jackpot-banner-inner">
                   <span class="jackpot-banner-kicker">SHARED PROGRESSIVE JACKPOT HIT</span>
                   <h3 class="jackpot-banner-title" data-bk-jp-title>MINI JACKPOT</h3>
@@ -736,13 +736,13 @@ export function createBooksView(host: GameHost, modalRoot: HTMLElement): GameVie
             <div class="payline-markers payline-markers-right payline-markers-9" aria-hidden="true">${markersHtml('right')}</div>
           </div>
 
-          <div class="insufficient-hint" data-bk-hint hidden>
+          <div class="insufficient-hint" data-bk-hint data-testid="books-hint" hidden>
             Not enough virtual funds — lower your bet or deposit more.
           </div>
 
           <div class="control-bar slots-control-bar">
             <div class="control-group control-left">
-              <button type="button" class="btn btn-secondary" data-bk-paytable-btn>
+              <button type="button" class="btn btn-secondary" data-bk-paytable-btn data-testid="books-paytable-btn">
                 Paytable / Real Odds
               </button>
             </div>
@@ -750,29 +750,29 @@ export function createBooksView(host: GameHost, modalRoot: HTMLElement): GameVie
             <div class="control-group control-center">
               <div class="readout-box readout-balance">
                 <span class="readout-label">Balance</span>
-                <span class="readout-value readout-balance-value tabular-nums" data-bk-balance>0.00</span>
+                <span class="readout-value readout-balance-value tabular-nums" data-bk-balance data-testid="books-balance">0.00</span>
               </div>
               <div class="bet-control">
                 <span class="readout-label">9-Line Bet</span>
                 <div class="bet-stepper">
-                  <button type="button" class="btn btn-step" data-bk-bet-down aria-label="Decrease bet">−</button>
-                  <span class="bet-value tabular-nums" data-bk-bet-val>1.80</span>
-                  <button type="button" class="btn btn-step" data-bk-bet-up aria-label="Increase bet">+</button>
+                  <button type="button" class="btn btn-step" data-bk-bet-down data-testid="books-bet-down-btn" aria-label="Decrease bet">−</button>
+                  <span class="bet-value tabular-nums" data-bk-bet-val data-testid="books-bet-value">1.80</span>
+                  <button type="button" class="btn btn-step" data-bk-bet-up data-testid="books-bet-up-btn" aria-label="Increase bet">+</button>
                 </div>
               </div>
-              <button type="button" class="btn btn-outline" data-bk-max>Max Bet</button>
+              <button type="button" class="btn btn-outline" data-bk-max data-testid="books-max-bet-btn">Max Bet</button>
             </div>
             <div class="control-group control-right">
-              <button type="button" class="btn btn-autoplay" data-bk-auto aria-pressed="false">Autoplay</button>
-              <button type="button" class="btn btn-spin" data-bk-spin>SPIN</button>
+              <button type="button" class="btn btn-autoplay" data-bk-auto data-testid="books-autoplay-btn" aria-pressed="false">Autoplay</button>
+              <button type="button" class="btn btn-spin" data-bk-spin data-testid="books-spin-btn">SPIN</button>
             </div>
           </div>
 
-          <div class="slots-odds-callout" role="note">
+          <div class="slots-odds-callout" data-testid="books-odds-callout" role="note">
             <span class="slots-odds-arrow" aria-hidden="true">↑</span>
             <div class="slots-odds-callout-body">
               <strong>~7.5% House Edge (~92.5% RTP · High Volatility)</strong> — Fixed 9 paylines.
-              <button type="button" class="slots-odds-inline-link" data-bk-paytable-inline-btn>
+              <button type="button" class="slots-odds-inline-link" data-bk-paytable-inline-btn data-testid="books-paytable-inline-btn">
                 Check Paytable / Real Odds
               </button>
               to see exact probabilities (3+ Books Free Spins is ~1 in 230 spins).

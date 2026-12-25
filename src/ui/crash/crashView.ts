@@ -244,25 +244,25 @@ export function createCrashView(host: GameHost): GameView {
     mount(container: HTMLElement) {
       mounted = true;
       container.innerHTML = `
-        <div class="machine-cabinet game-cabinet-crash">
-          <div class="machine-status-bar" data-cr-status-bar>
-            <span class="status-message" data-cr-status>Set your bet, click Launch, and Cash Out before the crash</span>
+        <div class="machine-cabinet game-cabinet-crash" data-testid="crash-cabinet">
+          <div class="machine-status-bar" data-cr-status-bar data-testid="crash-status-bar">
+            <span class="status-message" data-cr-status data-testid="crash-status">Set your bet, click Launch, and Cash Out before the crash</span>
           </div>
 
           <div class="crash-stage">
-            <canvas width="640" height="280" class="crash-canvas" data-cr-canvas aria-label="Crash multiplier curve"></canvas>
+            <canvas width="640" height="280" class="crash-canvas" data-cr-canvas data-testid="crash-canvas" aria-label="Crash multiplier curve"></canvas>
             <div class="crash-overlay">
-              <div class="crash-multiplier-display tabular-nums" data-cr-mult>1.00×</div>
-              <div class="crash-sub-display" data-cr-sub>Ready to launch</div>
+              <div class="crash-multiplier-display tabular-nums" data-cr-mult data-testid="crash-multiplier">1.00×</div>
+              <div class="crash-sub-display" data-cr-sub data-testid="crash-sub-display">Ready to launch</div>
             </div>
           </div>
 
           <div class="history-strip-wrap">
             <span class="history-label">Recent Crashes:</span>
-            <div class="history-strip" data-cr-history></div>
+            <div class="history-strip" data-cr-history data-testid="crash-history"></div>
           </div>
 
-          <div class="insufficient-hint" data-cr-hint hidden>
+          <div class="insufficient-hint" data-cr-hint data-testid="crash-hint" hidden>
             Not enough virtual funds — lower your bet or deposit more.
           </div>
 
@@ -271,16 +271,16 @@ export function createCrashView(host: GameHost): GameView {
               <div class="bet-control">
                 <span class="readout-label">Bet</span>
                 <div class="bet-stepper">
-                  <button type="button" class="btn btn-step" data-cr-bet-down aria-label="Decrease bet">−</button>
-                  <span class="bet-value tabular-nums" data-cr-bet-value>10.00</span>
-                  <button type="button" class="btn btn-step" data-cr-bet-up aria-label="Increase bet">+</button>
+                  <button type="button" class="btn btn-step" data-cr-bet-down data-testid="crash-bet-down-btn" aria-label="Decrease bet">−</button>
+                  <span class="bet-value tabular-nums" data-cr-bet-value data-testid="crash-bet-value">10.00</span>
+                  <button type="button" class="btn btn-step" data-cr-bet-up data-testid="crash-bet-up-btn" aria-label="Increase bet">+</button>
                 </div>
               </div>
             </div>
 
             <div class="control-group">
-              <button type="button" class="btn btn-spin" data-cr-launch>LAUNCH</button>
-              <button type="button" class="btn btn-cashout-action" data-cr-cashout disabled>CASH OUT</button>
+              <button type="button" class="btn btn-spin" data-cr-launch data-testid="crash-launch-btn">LAUNCH</button>
+              <button type="button" class="btn btn-cashout-action" data-cr-cashout data-testid="crash-cashout-btn" disabled>CASH OUT</button>
             </div>
           </div>
         </div>

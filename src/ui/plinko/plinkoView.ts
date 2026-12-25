@@ -53,7 +53,7 @@ export function createPlinkoView(host: GameHost): GameView {
       .map((m, idx) => {
         const tierCls = m >= 10 ? 'slot-mega' : m >= 1.5 ? 'slot-win' : m >= 1 ? 'slot-even' : 'slot-loss';
         const hitCls = highlightedSlot && highlightedSlot.index === idx && highlightedSlot.until > now ? 'is-hit' : '';
-        return `<div class="plinko-slot ${tierCls} ${hitCls} tabular-nums">${m}×</div>`;
+        return `<div class="plinko-slot ${tierCls} ${hitCls} tabular-nums" data-testid="plinko-slot-${idx}">${m}×</div>`;
       })
       .join('');
   };
@@ -236,26 +236,26 @@ export function createPlinkoView(host: GameHost): GameView {
     mount(container: HTMLElement) {
       mounted = true;
       container.innerHTML = `
-        <div class="machine-cabinet game-cabinet-plinko">
-          <div class="machine-status-bar" data-pl-status-bar>
-            <span class="status-message" data-pl-status>Drop balls rapidly and watch the 50/50 bell curve drain into the center</span>
+        <div class="machine-cabinet game-cabinet-plinko" data-testid="plinko-cabinet">
+          <div class="machine-status-bar" data-pl-status-bar data-testid="plinko-status-bar">
+            <span class="status-message" data-pl-status data-testid="plinko-status">Drop balls rapidly and watch the 50/50 bell curve drain into the center</span>
           </div>
 
           <div class="game-rule-bar">
             <div class="segmented-toggle" role="group" aria-label="Plinko risk level">
-              <button type="button" class="seg-btn" data-pl-risk="low">Low Risk</button>
-              <button type="button" class="seg-btn is-selected" data-pl-risk="medium">Medium Risk</button>
-              <button type="button" class="seg-btn" data-pl-risk="high">High Risk</button>
+              <button type="button" class="seg-btn" data-pl-risk="low" data-testid="plinko-risk-low">Low Risk</button>
+              <button type="button" class="seg-btn is-selected" data-pl-risk="medium" data-testid="plinko-risk-medium">Medium Risk</button>
+              <button type="button" class="seg-btn" data-pl-risk="high" data-testid="plinko-risk-high">High Risk</button>
             </div>
             <span class="rule-caption">12 rows · Exact 50/50 binomial bounce · ~95.8% RTP</span>
           </div>
 
           <div class="plinko-board-wrap">
-            <canvas width="560" height="330" class="plinko-canvas" data-pl-canvas aria-label="12-row Plinko pyramid"></canvas>
-            <div class="plinko-slots-row" data-pl-slots></div>
+            <canvas width="560" height="330" class="plinko-canvas" data-pl-canvas data-testid="plinko-canvas" aria-label="12-row Plinko pyramid"></canvas>
+            <div class="plinko-slots-row" data-pl-slots data-testid="plinko-slots-row"></div>
           </div>
 
-          <div class="insufficient-hint" data-pl-hint hidden>
+          <div class="insufficient-hint" data-pl-hint data-testid="plinko-hint" hidden>
             Not enough virtual funds — lower your bet or deposit more.
           </div>
 
@@ -264,15 +264,15 @@ export function createPlinkoView(host: GameHost): GameView {
               <div class="bet-control">
                 <span class="readout-label">Bet per Ball</span>
                 <div class="bet-stepper">
-                  <button type="button" class="btn btn-step" data-pl-bet-down aria-label="Decrease bet">−</button>
-                  <span class="bet-value tabular-nums" data-pl-bet-value>5.00</span>
-                  <button type="button" class="btn btn-step" data-pl-bet-up aria-label="Increase bet">+</button>
+                  <button type="button" class="btn btn-step" data-pl-bet-down data-testid="plinko-bet-down-btn" aria-label="Decrease bet">−</button>
+                  <span class="bet-value tabular-nums" data-pl-bet-value data-testid="plinko-bet-value">5.00</span>
+                  <button type="button" class="btn btn-step" data-pl-bet-up data-testid="plinko-bet-up-btn" aria-label="Increase bet">+</button>
                 </div>
               </div>
             </div>
 
             <div class="control-group">
-              <button type="button" class="btn btn-spin" data-pl-drop>DROP BALL</button>
+              <button type="button" class="btn btn-spin" data-pl-drop data-testid="plinko-drop-btn">DROP BALL</button>
             </div>
           </div>
         </div>

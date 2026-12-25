@@ -185,15 +185,15 @@ export function createRouletteView(host: GameHost): GameView {
     const zerosHtml =
       variant === 'american'
         ? `
-          <button type="button" class="rt-cell rt-green rt-zero-half ${placedSpots.has('straight:0') ? 'has-chips' : ''}" data-spot-type="straight" data-spot-num="0" ${isSpinning ? 'disabled' : ''}>
+          <button type="button" class="rt-cell rt-green rt-zero-half ${placedSpots.has('straight:0') ? 'has-chips' : ''}" data-spot-type="straight" data-spot-num="0" data-testid="roulette-spot-straight-0" ${isSpinning ? 'disabled' : ''}>
             <span>0</span>${renderChipBadge('straight:0')}
           </button>
-          <button type="button" class="rt-cell rt-green rt-zero-half ${placedSpots.has('straight:00') ? 'has-chips' : ''}" data-spot-type="straight" data-spot-num="00" ${isSpinning ? 'disabled' : ''}>
+          <button type="button" class="rt-cell rt-green rt-zero-half ${placedSpots.has('straight:00') ? 'has-chips' : ''}" data-spot-type="straight" data-spot-num="00" data-testid="roulette-spot-straight-00" ${isSpinning ? 'disabled' : ''}>
             <span>00</span>${renderChipBadge('straight:00')}
           </button>
         `
         : `
-          <button type="button" class="rt-cell rt-green rt-zero-full ${placedSpots.has('straight:0') ? 'has-chips' : ''}" data-spot-type="straight" data-spot-num="0" ${isSpinning ? 'disabled' : ''}>
+          <button type="button" class="rt-cell rt-green rt-zero-full ${placedSpots.has('straight:0') ? 'has-chips' : ''}" data-spot-type="straight" data-spot-num="0" data-testid="roulette-spot-straight-0" ${isSpinning ? 'disabled' : ''}>
             <span>0</span>${renderChipBadge('straight:0')}
           </button>
         `;
@@ -206,7 +206,7 @@ export function createRouletteView(host: GameHost): GameView {
           const colorCls = pocket.color === 'red' ? 'rt-red' : 'rt-black';
           const chipCls = placedSpots.has(key) ? 'has-chips' : '';
           return `
-            <button type="button" class="rt-cell ${colorCls} ${chipCls}" data-spot-type="straight" data-spot-num="${num}" ${isSpinning ? 'disabled' : ''}>
+            <button type="button" class="rt-cell ${colorCls} ${chipCls}" data-spot-type="straight" data-spot-num="${num}" data-testid="roulette-spot-straight-${num}" ${isSpinning ? 'disabled' : ''}>
               <span>${num}</span>${renderChipBadge(key)}
             </button>`;
         })
@@ -215,33 +215,33 @@ export function createRouletteView(host: GameHost): GameView {
 
     const outsideRowsHtml = `
       <div class="rt-dozens-row">
-        <button type="button" class="rt-cell rt-outside ${placedSpots.has('dozen1') ? 'has-chips' : ''}" data-spot-type="dozen1" ${isSpinning ? 'disabled' : ''}>
+        <button type="button" class="rt-cell rt-outside ${placedSpots.has('dozen1') ? 'has-chips' : ''}" data-spot-type="dozen1" data-testid="roulette-spot-dozen1" ${isSpinning ? 'disabled' : ''}>
           <span>1st 12 (2:1)</span>${renderChipBadge('dozen1')}
         </button>
-        <button type="button" class="rt-cell rt-outside ${placedSpots.has('dozen2') ? 'has-chips' : ''}" data-spot-type="dozen2" ${isSpinning ? 'disabled' : ''}>
+        <button type="button" class="rt-cell rt-outside ${placedSpots.has('dozen2') ? 'has-chips' : ''}" data-spot-type="dozen2" data-testid="roulette-spot-dozen2" ${isSpinning ? 'disabled' : ''}>
           <span>2nd 12 (2:1)</span>${renderChipBadge('dozen2')}
         </button>
-        <button type="button" class="rt-cell rt-outside ${placedSpots.has('dozen3') ? 'has-chips' : ''}" data-spot-type="dozen3" ${isSpinning ? 'disabled' : ''}>
+        <button type="button" class="rt-cell rt-outside ${placedSpots.has('dozen3') ? 'has-chips' : ''}" data-spot-type="dozen3" data-testid="roulette-spot-dozen3" ${isSpinning ? 'disabled' : ''}>
           <span>3rd 12 (2:1)</span>${renderChipBadge('dozen3')}
         </button>
       </div>
       <div class="rt-even-row">
-        <button type="button" class="rt-cell rt-outside ${placedSpots.has('low') ? 'has-chips' : ''}" data-spot-type="low" ${isSpinning ? 'disabled' : ''}>
+        <button type="button" class="rt-cell rt-outside ${placedSpots.has('low') ? 'has-chips' : ''}" data-spot-type="low" data-testid="roulette-spot-low" ${isSpinning ? 'disabled' : ''}>
           <span>1–18</span>${renderChipBadge('low')}
         </button>
-        <button type="button" class="rt-cell rt-outside ${placedSpots.has('even') ? 'has-chips' : ''}" data-spot-type="even" ${isSpinning ? 'disabled' : ''}>
+        <button type="button" class="rt-cell rt-outside ${placedSpots.has('even') ? 'has-chips' : ''}" data-spot-type="even" data-testid="roulette-spot-even" ${isSpinning ? 'disabled' : ''}>
           <span>Even</span>${renderChipBadge('even')}
         </button>
-        <button type="button" class="rt-cell rt-outside rt-red ${placedSpots.has('red') ? 'has-chips' : ''}" data-spot-type="red" ${isSpinning ? 'disabled' : ''}>
+        <button type="button" class="rt-cell rt-outside rt-red ${placedSpots.has('red') ? 'has-chips' : ''}" data-spot-type="red" data-testid="roulette-spot-red" ${isSpinning ? 'disabled' : ''}>
           <span>Red</span>${renderChipBadge('red')}
         </button>
-        <button type="button" class="rt-cell rt-outside rt-black ${placedSpots.has('black') ? 'has-chips' : ''}" data-spot-type="black" ${isSpinning ? 'disabled' : ''}>
+        <button type="button" class="rt-cell rt-outside rt-black ${placedSpots.has('black') ? 'has-chips' : ''}" data-spot-type="black" data-testid="roulette-spot-black" ${isSpinning ? 'disabled' : ''}>
           <span>Black</span>${renderChipBadge('black')}
         </button>
-        <button type="button" class="rt-cell rt-outside ${placedSpots.has('odd') ? 'has-chips' : ''}" data-spot-type="odd" ${isSpinning ? 'disabled' : ''}>
+        <button type="button" class="rt-cell rt-outside ${placedSpots.has('odd') ? 'has-chips' : ''}" data-spot-type="odd" data-testid="roulette-spot-odd" ${isSpinning ? 'disabled' : ''}>
           <span>Odd</span>${renderChipBadge('odd')}
         </button>
-        <button type="button" class="rt-cell rt-outside ${placedSpots.has('high') ? 'has-chips' : ''}" data-spot-type="high" ${isSpinning ? 'disabled' : ''}>
+        <button type="button" class="rt-cell rt-outside ${placedSpots.has('high') ? 'has-chips' : ''}" data-spot-type="high" data-testid="roulette-spot-high" ${isSpinning ? 'disabled' : ''}>
           <span>19–36</span>${renderChipBadge('high')}
         </button>
       </div>
@@ -425,36 +425,36 @@ export function createRouletteView(host: GameHost): GameView {
       mounted = true;
 
       container.innerHTML = `
-        <div class="machine-cabinet game-cabinet-roulette">
-          <div class="machine-status-bar" data-rl-status-bar>
-            <span class="status-message" data-rl-status>Choose chip value, click numbers or outside bets on the table, and Spin</span>
+        <div class="machine-cabinet game-cabinet-roulette" data-testid="roulette-cabinet">
+          <div class="machine-status-bar" data-rl-status-bar data-testid="roulette-status-bar">
+            <span class="status-message" data-rl-status data-testid="roulette-status">Choose chip value, click numbers or outside bets on the table, and Spin</span>
           </div>
 
           <div class="game-rule-bar">
             <div class="segmented-toggle" role="group" aria-label="Roulette wheel variant">
-              <button type="button" class="seg-btn is-selected" data-rl-var="european">European (0 · 2.70% Edge)</button>
-              <button type="button" class="seg-btn" data-rl-var="american">American (0 &amp; 00 · 5.26% Edge)</button>
+              <button type="button" class="seg-btn is-selected" data-rl-var="european" data-testid="roulette-variant-european">European (0 · 2.70% Edge)</button>
+              <button type="button" class="seg-btn" data-rl-var="american" data-testid="roulette-variant-american">American (0 &amp; 00 · 5.26% Edge)</button>
             </div>
             <div class="roulette-total-bet-pill">
               <span class="readout-label">Table Bet</span>
-              <strong class="tabular-nums" data-rl-total-bet>0.00</strong>
+              <strong class="tabular-nums" data-rl-total-bet data-testid="roulette-total-bet">0.00</strong>
             </div>
           </div>
 
           <div class="roulette-body roulette-body-full">
             <div class="roulette-wheel-wrap">
-              <canvas width="230" height="230" class="roulette-canvas" data-rl-canvas aria-label="Roulette wheel"></canvas>
+              <canvas width="230" height="230" class="roulette-canvas" data-rl-canvas data-testid="roulette-canvas" aria-label="Roulette wheel"></canvas>
             </div>
 
-            <div class="roulette-table-wrap" data-rl-table aria-label="Interactive roulette betting table"></div>
+            <div class="roulette-table-wrap" data-rl-table data-testid="roulette-table" aria-label="Interactive roulette betting table"></div>
           </div>
 
           <div class="history-strip-wrap">
             <span class="history-label">Last 20 Spins:</span>
-            <div class="history-strip" data-rl-history></div>
+            <div class="history-strip" data-rl-history data-testid="roulette-history"></div>
           </div>
 
-          <div class="insufficient-hint" data-rl-hint hidden>
+          <div class="insufficient-hint" data-rl-hint data-testid="roulette-hint" hidden>
             Not enough virtual funds — lower your bet or deposit more.
           </div>
 
@@ -463,17 +463,17 @@ export function createRouletteView(host: GameHost): GameView {
               <div class="bet-control">
                 <span class="readout-label">Chip Value</span>
                 <div class="bet-stepper">
-                  <button type="button" class="btn btn-step" data-rl-chip-down aria-label="Decrease chip value">−</button>
-                  <span class="bet-value tabular-nums" data-rl-chip-value>10.00</span>
-                  <button type="button" class="btn btn-step" data-rl-chip-up aria-label="Increase chip value">+</button>
+                  <button type="button" class="btn btn-step" data-rl-chip-down data-testid="roulette-chip-down-btn" aria-label="Decrease chip value">−</button>
+                  <span class="bet-value tabular-nums" data-rl-chip-value data-testid="roulette-chip-value">10.00</span>
+                  <button type="button" class="btn btn-step" data-rl-chip-up data-testid="roulette-chip-up-btn" aria-label="Increase chip value">+</button>
                 </div>
               </div>
-              <button type="button" class="btn btn-secondary" data-rl-clear>Clear</button>
-              <button type="button" class="btn btn-outline" data-rl-martingale>2× Chips</button>
+              <button type="button" class="btn btn-secondary" data-rl-clear data-testid="roulette-clear-btn">Clear</button>
+              <button type="button" class="btn btn-outline" data-rl-martingale data-testid="roulette-martingale-btn">2× Chips</button>
             </div>
 
             <div class="control-group">
-              <button type="button" class="btn btn-spin" data-rl-spin>SPIN WHEEL</button>
+              <button type="button" class="btn btn-spin" data-rl-spin data-testid="roulette-spin-btn">SPIN WHEEL</button>
             </div>
           </div>
         </div>

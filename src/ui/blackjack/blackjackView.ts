@@ -190,26 +190,26 @@ export function createBlackjackView(host: GameHost): GameView {
     mount(container: HTMLElement) {
       mounted = true;
       container.innerHTML = `
-        <div class="machine-cabinet game-cabinet-blackjack">
-          <div class="machine-status-bar" data-bj-status-bar>
-            <span class="status-message" data-bj-status>Choose 3:2 or 6:5 rule and click Deal</span>
+        <div class="machine-cabinet game-cabinet-blackjack" data-testid="blackjack-cabinet">
+          <div class="machine-status-bar" data-bj-status-bar data-testid="blackjack-status-bar">
+            <span class="status-message" data-bj-status data-testid="blackjack-status">Choose 3:2 or 6:5 rule and click Deal</span>
           </div>
 
           <div class="game-rule-bar">
             <div class="segmented-toggle" role="group" aria-label="Blackjack payout rule">
-              <button type="button" class="seg-btn is-selected" data-rule="3:2">3:2 Payout (~0.5% Edge)</button>
-              <button type="button" class="seg-btn" data-rule="6:5">6:5 Payout (~2.0% Edge)</button>
+              <button type="button" class="seg-btn is-selected" data-rule="3:2" data-testid="blackjack-rule-3-2">3:2 Payout (~0.5% Edge)</button>
+              <button type="button" class="seg-btn" data-rule="6:5" data-testid="blackjack-rule-6-5">6:5 Payout (~2.0% Edge)</button>
             </div>
-            <span class="rule-caption" data-bj-rule-info></span>
+            <span class="rule-caption" data-bj-rule-info data-testid="blackjack-rule-info"></span>
           </div>
 
           <div class="bj-table">
             <div class="bj-hand-zone">
               <div class="bj-hand-header">
                 <span class="bj-hand-label">Dealer Hand</span>
-                <span class="bj-hand-score tabular-nums" data-bj-dealer-total>—</span>
+                <span class="bj-hand-score tabular-nums" data-bj-dealer-total data-testid="blackjack-dealer-total">—</span>
               </div>
-              <div class="bj-cards-row" data-bj-dealer-cards></div>
+              <div class="bj-cards-row" data-bj-dealer-cards data-testid="blackjack-dealer-cards"></div>
             </div>
 
             <div class="bj-divider"></div>
@@ -217,13 +217,13 @@ export function createBlackjackView(host: GameHost): GameView {
             <div class="bj-hand-zone">
               <div class="bj-hand-header">
                 <span class="bj-hand-label">Your Hand</span>
-                <span class="bj-hand-score tabular-nums" data-bj-player-total>—</span>
+                <span class="bj-hand-score tabular-nums" data-bj-player-total data-testid="blackjack-player-total">—</span>
               </div>
-              <div class="bj-cards-row" data-bj-player-cards></div>
+              <div class="bj-cards-row" data-bj-player-cards data-testid="blackjack-player-cards"></div>
             </div>
           </div>
 
-          <div class="insufficient-hint" data-bj-hint hidden>
+          <div class="insufficient-hint" data-bj-hint data-testid="blackjack-hint" hidden>
             Not enough virtual funds — lower your bet or deposit more.
           </div>
 
@@ -232,18 +232,18 @@ export function createBlackjackView(host: GameHost): GameView {
               <div class="bet-control">
                 <span class="readout-label">Bet</span>
                 <div class="bet-stepper">
-                  <button type="button" class="btn btn-step" data-bj-bet-down aria-label="Decrease bet">−</button>
-                  <span class="bet-value tabular-nums" data-bj-bet-value>10.00</span>
-                  <button type="button" class="btn btn-step" data-bj-bet-up aria-label="Increase bet">+</button>
+                  <button type="button" class="btn btn-step" data-bj-bet-down data-testid="blackjack-bet-down-btn" aria-label="Decrease bet">−</button>
+                  <span class="bet-value tabular-nums" data-bj-bet-value data-testid="blackjack-bet-value">10.00</span>
+                  <button type="button" class="btn btn-step" data-bj-bet-up data-testid="blackjack-bet-up-btn" aria-label="Increase bet">+</button>
                 </div>
               </div>
             </div>
 
             <div class="control-group bj-actions">
-              <button type="button" class="btn btn-spin" data-bj-deal>DEAL</button>
-              <button type="button" class="btn btn-secondary" data-bj-hit disabled>HIT</button>
-              <button type="button" class="btn btn-secondary" data-bj-stand disabled>STAND</button>
-              <button type="button" class="btn btn-outline" data-bj-double disabled>DOUBLE</button>
+              <button type="button" class="btn btn-spin" data-bj-deal data-testid="blackjack-deal-btn">DEAL</button>
+              <button type="button" class="btn btn-secondary" data-bj-hit data-testid="blackjack-hit-btn" disabled>HIT</button>
+              <button type="button" class="btn btn-secondary" data-bj-stand data-testid="blackjack-stand-btn" disabled>STAND</button>
+              <button type="button" class="btn btn-outline" data-bj-double data-testid="blackjack-double-btn" disabled>DOUBLE</button>
             </div>
           </div>
         </div>

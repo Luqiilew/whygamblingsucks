@@ -84,7 +84,7 @@ export function createMinesView(host: GameHost): GameView {
       }
 
       const disabled = !playing || isSafeRevealed;
-      html += `<button type="button" class="${cls}" data-tile="${i}" ${disabled ? 'disabled' : ''} aria-label="Tile ${i + 1}">${content}</button>`;
+      html += `<button type="button" class="${cls}" data-tile="${i}" data-testid="mines-tile-${i}" ${disabled ? 'disabled' : ''} aria-label="Tile ${i + 1}">${content}</button>`;
     }
 
     gridEl.innerHTML = html;
@@ -189,25 +189,25 @@ export function createMinesView(host: GameHost): GameView {
       }).join('');
 
       container.innerHTML = `
-        <div class="machine-cabinet game-cabinet-mines">
-          <div class="machine-status-bar" data-mn-status-bar>
-            <span class="status-message" data-mn-status>Choose mine count, start a round, and click tiles</span>
+        <div class="machine-cabinet game-cabinet-mines" data-testid="mines-cabinet">
+          <div class="machine-status-bar" data-mn-status-bar data-testid="mines-status-bar">
+            <span class="status-message" data-mn-status data-testid="mines-status">Choose mine count, start a round, and click tiles</span>
           </div>
 
           <div class="mines-telemetry-bar">
             <div class="telemetry-pill">
               <span class="readout-label">Next Tile Survival Chance</span>
-              <strong class="telemetry-value tabular-nums" data-mn-survival>88.0%</strong>
+              <strong class="telemetry-value tabular-nums" data-mn-survival data-testid="mines-survival">88.0%</strong>
             </div>
             <div class="telemetry-pill telemetry-pill-gold">
               <span class="readout-label">Current Cash Out</span>
-              <strong class="telemetry-value tabular-nums" data-mn-cashout-val>0.00</strong>
+              <strong class="telemetry-value tabular-nums" data-mn-cashout-val data-testid="mines-cashout-value">0.00</strong>
             </div>
           </div>
 
-          <div class="mines-grid" data-mn-grid role="grid" aria-label="5 by 5 mines board"></div>
+          <div class="mines-grid" data-mn-grid data-testid="mines-grid" role="grid" aria-label="5 by 5 mines board"></div>
 
-          <div class="insufficient-hint" data-mn-hint hidden>
+          <div class="insufficient-hint" data-mn-hint data-testid="mines-hint" hidden>
             Not enough virtual funds — lower your bet or deposit more.
           </div>
 
@@ -215,7 +215,7 @@ export function createMinesView(host: GameHost): GameView {
             <div class="control-group">
               <div class="bet-control">
                 <span class="readout-label">Mines (1–24)</span>
-                <select class="game-select" data-mn-count aria-label="Number of mines">
+                <select class="game-select" data-mn-count data-testid="mines-count-select" aria-label="Number of mines">
                   ${mineOptions}
                 </select>
               </div>
@@ -223,16 +223,16 @@ export function createMinesView(host: GameHost): GameView {
               <div class="bet-control">
                 <span class="readout-label">Bet</span>
                 <div class="bet-stepper">
-                  <button type="button" class="btn btn-step" data-mn-bet-down aria-label="Decrease bet">−</button>
-                  <span class="bet-value tabular-nums" data-mn-bet-value>10.00</span>
-                  <button type="button" class="btn btn-step" data-mn-bet-up aria-label="Increase bet">+</button>
+                  <button type="button" class="btn btn-step" data-mn-bet-down data-testid="mines-bet-down-btn" aria-label="Decrease bet">−</button>
+                  <span class="bet-value tabular-nums" data-mn-bet-value data-testid="mines-bet-value">10.00</span>
+                  <button type="button" class="btn btn-step" data-mn-bet-up data-testid="mines-bet-up-btn" aria-label="Increase bet">+</button>
                 </div>
               </div>
             </div>
 
             <div class="control-group">
-              <button type="button" class="btn btn-spin" data-mn-start>START ROUND</button>
-              <button type="button" class="btn btn-cashout-action" data-mn-cashout disabled>CASH OUT</button>
+              <button type="button" class="btn btn-spin" data-mn-start data-testid="mines-start-btn">START ROUND</button>
+              <button type="button" class="btn btn-cashout-action" data-mn-cashout data-testid="mines-cashout-btn" disabled>CASH OUT</button>
             </div>
           </div>
         </div>

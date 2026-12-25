@@ -64,7 +64,7 @@ The **support helpline bar in the footer** is the **only feature in the entire a
 
 ## Authorship & AI Disclosure
 
-The entire implementation of this project—including the code, inline SVG artwork, procedural Web Audio synthesis, unit tests, and documentation—was generated with AI. No authorship is claimed over any part of this repository other than the original concept and idea.
+The concept, product design, requirements, game rules/scope, quality verification, and overall direction of this project are my own work. The source code, inline SVG graphics, and procedural Web Audio sound effects were generated with AI assistance.
 
 ## Open-Source & Non-Commercial Ethos
 
@@ -94,6 +94,10 @@ npm test
 
 # Type-check and build static production bundle into dist/
 npm run build
+
+# Install Playwright browsers once, then run E2E tests (Desktop, iPhone 17 Pro Max, Galaxy S24 Ultra)
+npx playwright install chromium webkit
+npm run test:e2e
 
 # Preview the production build locally
 npm run preview

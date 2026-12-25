@@ -518,19 +518,19 @@ export function createJewelsView(host: GameHost, modalRoot: HTMLElement): GameVi
         ).join('');
 
       container.innerHTML = `
-        <div class="machine-cabinet game-cabinet-jewels">
-          <div class="machine-status-bar" data-jw-status-bar>
-            <span class="status-message" data-jw-status>9 fixed paylines · Adjacent pays from any reel · € Star expands over all adjacent cells (up to 3×3)</span>
-            <span class="last-win tabular-nums" data-jw-last-win></span>
+        <div class="machine-cabinet game-cabinet-jewels" data-testid="jewels-cabinet">
+          <div class="machine-status-bar" data-jw-status-bar data-testid="jewels-status-bar">
+            <span class="status-message" data-jw-status data-testid="jewels-status">9 fixed paylines · Adjacent pays from any reel · € Star expands over all adjacent cells (up to 3×3)</span>
+            <span class="last-win tabular-nums" data-jw-last-win data-testid="jewels-last-win"></span>
           </div>
 
           <div class="reel-stage">
             <div class="payline-markers payline-markers-left payline-markers-9" aria-hidden="true">${markersHtml('left')}</div>
             <div class="reel-viewport">
-              <div class="reel-grid" data-jw-grid role="grid" aria-label="5 by 3 Slots Jewels reels"></div>
+              <div class="reel-grid" data-jw-grid data-testid="jewels-reel-grid" role="grid" aria-label="5 by 3 Slots Jewels reels"></div>
               <div class="jewels-mega-wild-overlay" data-jw-mega-wild hidden aria-hidden="true"></div>
               <svg class="payline-overlay" viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true" data-jw-svg></svg>
-              <div class="jackpot-banner" data-jw-jp-banner hidden>
+              <div class="jackpot-banner" data-jw-jp-banner data-testid="jewels-jackpot-banner" hidden>
                 <div class="jackpot-banner-inner">
                   <span class="jackpot-banner-kicker">SHARED PROGRESSIVE JACKPOT HIT</span>
                   <h3 class="jackpot-banner-title" data-jw-jp-title>MINI JACKPOT</h3>
@@ -542,13 +542,13 @@ export function createJewelsView(host: GameHost, modalRoot: HTMLElement): GameVi
             <div class="payline-markers payline-markers-right payline-markers-9" aria-hidden="true">${markersHtml('right')}</div>
           </div>
 
-          <div class="insufficient-hint" data-jw-hint hidden>
+          <div class="insufficient-hint" data-jw-hint data-testid="jewels-hint" hidden>
             Not enough virtual funds — lower your bet or deposit more.
           </div>
 
           <div class="control-bar slots-control-bar">
             <div class="control-group control-left">
-              <button type="button" class="btn btn-secondary" data-jw-paytable-btn>
+              <button type="button" class="btn btn-secondary" data-jw-paytable-btn data-testid="jewels-paytable-btn">
                 Paytable / Real Odds
               </button>
             </div>
@@ -556,29 +556,29 @@ export function createJewelsView(host: GameHost, modalRoot: HTMLElement): GameVi
             <div class="control-group control-center">
               <div class="readout-box readout-balance">
                 <span class="readout-label">Balance</span>
-                <span class="readout-value readout-balance-value tabular-nums" data-jw-balance>0.00</span>
+                <span class="readout-value readout-balance-value tabular-nums" data-jw-balance data-testid="jewels-balance">0.00</span>
               </div>
               <div class="bet-control">
                 <span class="readout-label">9-Line Bet</span>
                 <div class="bet-stepper">
-                  <button type="button" class="btn btn-step" data-jw-bet-down aria-label="Decrease bet">−</button>
-                  <span class="bet-value tabular-nums" data-jw-bet-val>1.80</span>
-                  <button type="button" class="btn btn-step" data-jw-bet-up aria-label="Increase bet">+</button>
+                  <button type="button" class="btn btn-step" data-jw-bet-down data-testid="jewels-bet-down-btn" aria-label="Decrease bet">−</button>
+                  <span class="bet-value tabular-nums" data-jw-bet-val data-testid="jewels-bet-value">1.80</span>
+                  <button type="button" class="btn btn-step" data-jw-bet-up data-testid="jewels-bet-up-btn" aria-label="Increase bet">+</button>
                 </div>
               </div>
-              <button type="button" class="btn btn-outline" data-jw-max>Max Bet</button>
+              <button type="button" class="btn btn-outline" data-jw-max data-testid="jewels-max-bet-btn">Max Bet</button>
             </div>
             <div class="control-group control-right">
-              <button type="button" class="btn btn-autoplay" data-jw-auto aria-pressed="false">Autoplay</button>
-              <button type="button" class="btn btn-spin" data-jw-spin>SPIN</button>
+              <button type="button" class="btn btn-autoplay" data-jw-auto data-testid="jewels-autoplay-btn" aria-pressed="false">Autoplay</button>
+              <button type="button" class="btn btn-spin" data-jw-spin data-testid="jewels-spin-btn">SPIN</button>
             </div>
           </div>
 
-          <div class="slots-odds-callout" role="note">
+          <div class="slots-odds-callout" data-testid="jewels-odds-callout" role="note">
             <span class="slots-odds-arrow" aria-hidden="true">↑</span>
             <div class="slots-odds-callout-body">
               <strong>~6.0% House Edge (~94.0% RTP)</strong> — Fixed 9 adjacent paylines.
-              <button type="button" class="slots-odds-inline-link" data-jw-paytable-inline-btn>
+              <button type="button" class="slots-odds-inline-link" data-jw-paytable-inline-btn data-testid="jewels-paytable-inline-btn">
                 Check Paytable / Real Odds
               </button>
               to see exact probabilities (Expanding € Wild is 1 in 145 spins).

@@ -167,13 +167,13 @@ export function createCasesView(host: GameHost): GameView {
       mounted = true;
       const caseButtonsHtml = CASE_DEFINITIONS.map(
         (c) =>
-          `<button type="button" class="seg-btn ${c.id === selectedCase.id ? 'is-selected' : ''}" data-case-id="${c.id}">${c.name} (${c.price})</button>`,
+          `<button type="button" class="seg-btn ${c.id === selectedCase.id ? 'is-selected' : ''}" data-case-id="${c.id}" data-testid="cases-tier-${c.id}">${c.name} (${c.price})</button>`,
       ).join('');
 
       container.innerHTML = `
-        <div class="machine-cabinet game-cabinet-cases">
-          <div class="machine-status-bar" data-cs-status-bar>
-            <span class="status-message" data-cs-status>Select a virtual case and click Open</span>
+        <div class="machine-cabinet game-cabinet-cases" data-testid="cases-cabinet">
+          <div class="machine-status-bar" data-cs-status-bar data-testid="cases-status-bar">
+            <span class="status-message" data-cs-status data-testid="cases-status">Select a virtual case and click Open</span>
           </div>
 
           <div class="game-rule-bar">
@@ -182,23 +182,23 @@ export function createCasesView(host: GameHost): GameView {
             </div>
           </div>
 
-          <div class="case-reel-viewport" data-cs-viewport>
+          <div class="case-reel-viewport" data-cs-viewport data-testid="cases-reel-viewport">
             <div class="case-pointer" aria-hidden="true"></div>
-            <div class="case-reel-track" data-cs-track></div>
+            <div class="case-reel-track" data-cs-track data-testid="cases-reel-track"></div>
           </div>
 
-          <div class="insufficient-hint" data-cs-hint hidden>
+          <div class="insufficient-hint" data-cs-hint data-testid="cases-hint" hidden>
             Not enough virtual funds — pick a cheaper case or deposit more.
           </div>
 
           <div class="control-bar case-control-bar">
-            <button type="button" class="btn btn-spin" data-cs-open>OPEN CASE (10.00)</button>
+            <button type="button" class="btn btn-spin" data-cs-open data-testid="cases-open-btn">OPEN CASE (10.00)</button>
           </div>
 
-          <section class="case-rates-box" aria-label="Real Drop Rates">
+          <section class="case-rates-box" data-testid="cases-rates-box" aria-label="Real Drop Rates">
             <div class="case-rates-head">
               <h3>Real Drop Rates</h3>
-              <span class="case-ev-summary tabular-nums" data-cs-ev></span>
+              <span class="case-ev-summary tabular-nums" data-cs-ev data-testid="cases-ev-summary"></span>
             </div>
             <table class="case-rates-table">
               <thead>
@@ -208,7 +208,7 @@ export function createCasesView(host: GameHost): GameView {
                   <th>Return</th>
                 </tr>
               </thead>
-              <tbody data-cs-rates-body></tbody>
+              <tbody data-cs-rates-body data-testid="cases-rates-body"></tbody>
             </table>
           </section>
         </div>

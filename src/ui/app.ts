@@ -110,6 +110,7 @@ export class SlotApp {
           type="button"
           class="game-tab-btn"
           data-game-tab="${game.id}"
+          data-testid="game-tab-${game.id}"
           role="tab"
           aria-selected="${game.id === this.activeGameId}"
         >
@@ -121,20 +122,20 @@ export class SlotApp {
     const jackpotCardsHtml = JACKPOT_TIERS.map((tier) => {
       const cfg = JACKPOT_CONFIGS[tier];
       return `
-        <div class="jackpot-card jackpot-${tier}">
+        <div class="jackpot-card jackpot-${tier}" data-testid="jackpot-card-${tier}">
           <span class="jackpot-label">${cfg.label}</span>
-          <span class="jackpot-amount tabular-nums" data-jackpot="${tier}">0.00</span>
+          <span class="jackpot-amount tabular-nums" data-jackpot="${tier}" data-testid="jackpot-amount-${tier}">0.00</span>
         </div>`;
     }).join('');
 
     const depositButtonsHtml = DEPOSIT_AMOUNTS.map(
       (amt) =>
-        `<button type="button" class="btn btn-deposit" data-deposit="${amt}">+${amt.toLocaleString('en-US')}</button>`,
+        `<button type="button" class="btn btn-deposit" data-deposit="${amt}" data-testid="deposit-btn-${amt}">+${amt.toLocaleString('en-US')}</button>`,
     ).join('');
 
     this.root.innerHTML = `
-      <div class="app-shell">
-        <header class="app-header">
+      <div class="app-shell" data-testid="app-shell">
+        <header class="app-header" data-testid="app-header">
           <div class="brand-hero">
             <div class="logo-stage" aria-label="Why Gambling Sucks?">
               <svg class="logo-flames-svg" viewBox="0 0 640 130" preserveAspectRatio="none" aria-hidden="true">
@@ -173,7 +174,7 @@ export class SlotApp {
                 <span class="ember e8"></span>
               </div>
 
-              <h1 class="brand-title-flame" data-text="WHY GAMBLING SUCKS?">
+              <h1 class="brand-title-flame" data-text="WHY GAMBLING SUCKS?" data-testid="brand-title">
                 <span class="brand-title-text">WHY GAMBLING SUCKS?</span>
               </h1>
             </div>
@@ -181,43 +182,44 @@ export class SlotApp {
           </div>
 
           <div class="nav-and-audio-bar">
-            <nav class="game-switcher" role="tablist" aria-label="Simulator games">
+            <nav class="game-switcher" role="tablist" aria-label="Simulator games" data-testid="game-switcher">
               ${gameTabsHtml}
             </nav>
 
-            <div class="audio-controls shared-audio-controls" aria-label="Master audio controls">
-              <button type="button" class="btn btn-icon" data-mute-btn aria-label="Toggle mute" title="Toggle mute">
+            <div class="audio-controls shared-audio-controls" aria-label="Master audio controls" data-testid="audio-controls">
+              <button type="button" class="btn btn-icon" data-mute-btn data-testid="audio-mute-btn" aria-label="Toggle mute" title="Toggle mute">
                 🔊
               </button>
               <input
                 type="range"
                 class="volume-slider"
                 data-volume-slider
+                data-testid="audio-volume-slider"
                 min="0"
                 max="100"
                 step="1"
                 aria-label="Master volume"
               />
-              <span class="volume-label tabular-nums" data-volume-label>70%</span>
+              <span class="volume-label tabular-nums" data-volume-label data-testid="audio-volume-label">70%</span>
             </div>
           </div>
 
-          <div class="tab-lock-hint" data-tab-lock-hint hidden>
+          <div class="tab-lock-hint" data-tab-lock-hint data-testid="tab-lock-hint" hidden>
             Finish the active round before switching games.
           </div>
 
-          <p class="educational-notice" role="note">
+          <p class="educational-notice" role="note" data-testid="educational-notice">
             Free educational simulator — all funds are <strong>100% virtual</strong>, no real deposits or withdrawals ever occur, and <strong>zero user data is collected or tracked</strong>.
           </p>
 
-          <p class="crisis-warning" role="alert">
+          <p class="crisis-warning" role="alert" data-testid="crisis-warning">
             <strong>Educational math demo — NOT a therapy tool.</strong> If you are struggling with or recovering from gambling addiction, simulated games can trigger urges. Please close this page and seek free support below.
           </p>
         </header>
 
         <main class="main-layout">
           <aside class="left-column">
-            <section class="panel jackpots-panel" data-jackpots-panel aria-label="Progressive Jackpots">
+            <section class="panel jackpots-panel" data-jackpots-panel data-testid="jackpots-panel" aria-label="Progressive Jackpots">
               <h2 class="panel-title">Progressive Jackpots</h2>
               <div class="jackpots-list">
                 ${jackpotCardsHtml}
@@ -225,66 +227,67 @@ export class SlotApp {
               <p class="jackpot-note">Shared across all 3 Slot games. A small share of every virtual slot bet feeds these pools. Any hit triggers a 20s fanfare and stops autoplay.</p>
             </section>
 
-            <section class="panel math-trap-panel" data-math-trap-panel aria-label="The Math Trap" hidden>
+            <section class="panel math-trap-panel" data-math-trap-panel data-testid="math-trap-panel" aria-label="The Math Trap" hidden>
               <div class="math-trap-badge">THE MATH TRAP</div>
-              <h2 class="math-trap-title" data-math-trap-title></h2>
-              <div class="math-trap-edge" data-math-trap-edge></div>
-              <ul class="math-trap-odds" data-math-trap-odds></ul>
-              <p class="math-trap-summary" data-math-trap-summary></p>
+              <h2 class="math-trap-title" data-math-trap-title data-testid="math-trap-title"></h2>
+              <div class="math-trap-edge" data-math-trap-edge data-testid="math-trap-edge"></div>
+              <ul class="math-trap-odds" data-math-trap-odds data-testid="math-trap-odds"></ul>
+              <p class="math-trap-summary" data-math-trap-summary data-testid="math-trap-summary"></p>
             </section>
           </aside>
 
-          <section class="machine-section" data-game-stage aria-label="Active Simulator Game"></section>
+          <section class="machine-section" data-game-stage data-testid="game-stage" aria-label="Active Simulator Game"></section>
 
           <aside class="right-column">
-            <section class="panel wallet-panel" aria-label="Virtual Balance, Deposit and Cash Out">
+            <section class="panel wallet-panel" data-testid="wallet-panel" aria-label="Virtual Balance, Deposit and Cash Out">
               <div class="shared-balance-box">
                 <span class="readout-label">Shared Balance</span>
-                <span class="shared-balance-value tabular-nums" data-shared-balance>0.00</span>
+                <span class="shared-balance-value tabular-nums" data-shared-balance data-testid="shared-balance">0.00</span>
               </div>
               <h2 class="panel-title">Deposit Funds</h2>
               <div class="deposit-buttons">
                 ${depositButtonsHtml}
               </div>
-              <button type="button" class="btn btn-cashout" data-cashout-btn>
+              <button type="button" class="btn btn-cashout" data-cashout-btn data-testid="cashout-btn">
                 Cash Out Balance
               </button>
             </section>
 
-            <section class="panel stats-panel" aria-label="Persistent Session Statistics">
+            <section class="panel stats-panel" data-testid="stats-panel" aria-label="Persistent Session Statistics">
               <h2 class="panel-title">Lifetime Reality Check</h2>
               <dl class="stats-list">
                 <div class="stat-row">
                   <dt>Total Deposited</dt>
-                  <dd class="tabular-nums" data-stat-deposited>0.00</dd>
+                  <dd class="tabular-nums" data-stat-deposited data-testid="stat-deposited">0.00</dd>
                 </div>
                 <div class="stat-row">
                   <dt>Total Cashed Out</dt>
-                  <dd class="tabular-nums" data-stat-cashed-out>0.00</dd>
+                  <dd class="tabular-nums" data-stat-cashed-out data-testid="stat-cashed-out">0.00</dd>
                 </div>
                 <div class="stat-row">
                   <dt>Total Wagered</dt>
-                  <dd class="tabular-nums" data-stat-wagered>0.00</dd>
+                  <dd class="tabular-nums" data-stat-wagered data-testid="stat-wagered">0.00</dd>
                 </div>
                 <div class="stat-row stat-row-highlight">
                   <dt class="stat-label-with-tip">
-                    <span data-stat-lost-label>Money Lost</span>
+                    <span data-stat-lost-label data-testid="stat-lost-label">Money Lost</span>
                     <button
                       type="button"
                       class="info-tip-btn"
+                      data-testid="stat-lost-tooltip-btn"
                       aria-label="How Money Lost is calculated"
                       data-tooltip="Total Deposited − Total Cashed Out. Virtual balance still on the table counts until you click Cash Out Balance."
                     >?</button>
                   </dt>
-                  <dd class="tabular-nums stat-lost" data-stat-lost>0.00</dd>
+                  <dd class="tabular-nums stat-lost" data-stat-lost data-testid="stat-lost">0.00</dd>
                 </div>
               </dl>
             </section>
           </aside>
         </main>
 
-        <footer class="app-footer">
-          <div class="helpline-bar">
+        <footer class="app-footer" data-testid="app-footer">
+          <div class="helpline-bar" data-testid="helpline-bar">
             <span class="helpline-prefix">Need support? Free &amp; confidential help:</span>
             <span class="helpline-detail">${helplineFooterHtml}</span>
           </div>

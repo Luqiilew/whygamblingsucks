@@ -1,7 +1,7 @@
 {
   "name": "whygamblingsucks",
   "version": "1.0.0",
-  "description": "An educational, open-source anti-gambling slot machine simulator demonstrating real slot math, exact combination odds, and why players lose over time.",
+  "description": "An educational, open-source anti-gambling math simulator covering 9 classic casino games, demonstrating real house edges, exact probabilities, and why players lose over time.",
   "license": "MIT",
   "private": false,
   "type": "module",
@@ -10,9 +10,13 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
     "typescript": "^5.7.3",
     "vite": "^6.1.0",
     "vitest": "^3.0.5"

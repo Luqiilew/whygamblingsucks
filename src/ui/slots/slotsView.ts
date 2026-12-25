@@ -448,10 +448,10 @@ export function createSlotsView(host: GameHost, modalRoot: HTMLElement): GameVie
         ).join('');
 
       container.innerHTML = `
-        <div class="machine-cabinet">
-          <div class="machine-status-bar" data-status-bar>
-            <span class="status-message" data-status>Deposit virtual funds and press Spin or Spacebar</span>
-            <span class="last-win tabular-nums" data-last-win></span>
+        <div class="machine-cabinet" data-testid="slots-cabinet">
+          <div class="machine-status-bar" data-status-bar data-testid="slots-status-bar">
+            <span class="status-message" data-status data-testid="slots-status">Deposit virtual funds and press Spin or Spacebar</span>
+            <span class="last-win tabular-nums" data-last-win data-testid="slots-last-win"></span>
           </div>
 
           <div class="reel-stage">
@@ -460,10 +460,10 @@ export function createSlotsView(host: GameHost, modalRoot: HTMLElement): GameVie
             </div>
 
             <div class="reel-viewport">
-              <div class="reel-grid" data-reel-grid role="grid" aria-label="5 by 3 slot reels"></div>
+              <div class="reel-grid" data-reel-grid data-testid="slots-reel-grid" role="grid" aria-label="5 by 3 slot reels"></div>
               <svg class="payline-overlay" viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true" data-payline-svg></svg>
 
-              <div class="jackpot-banner" data-jackpot-banner hidden>
+              <div class="jackpot-banner" data-jackpot-banner data-testid="slots-jackpot-banner" hidden>
                 <div class="jackpot-banner-inner">
                   <span class="jackpot-banner-kicker">PROGRESSIVE JACKPOT HIT</span>
                   <h3 class="jackpot-banner-title" data-jackpot-banner-title>MINI JACKPOT</h3>
@@ -478,13 +478,13 @@ export function createSlotsView(host: GameHost, modalRoot: HTMLElement): GameVie
             </div>
           </div>
 
-          <div class="insufficient-hint" data-hint hidden role="status" aria-live="polite">
+          <div class="insufficient-hint" data-hint data-testid="slots-hint" hidden role="status" aria-live="polite">
             Not enough virtual funds — lower your bet or deposit more.
           </div>
 
           <div class="control-bar slots-control-bar">
             <div class="control-group control-left">
-              <button type="button" class="btn btn-secondary" data-paytable-btn>
+              <button type="button" class="btn btn-secondary" data-paytable-btn data-testid="slots-paytable-btn">
                 Paytable / Real Odds
               </button>
             </div>
@@ -492,36 +492,36 @@ export function createSlotsView(host: GameHost, modalRoot: HTMLElement): GameVie
             <div class="control-group control-center">
               <div class="readout-box readout-balance">
                 <span class="readout-label">Balance</span>
-                <span class="readout-value readout-balance-value tabular-nums" data-balance>0.00</span>
+                <span class="readout-value readout-balance-value tabular-nums" data-balance data-testid="slots-balance">0.00</span>
               </div>
 
               <div class="bet-control">
                 <span class="readout-label">Total Bet</span>
                 <div class="bet-stepper">
-                  <button type="button" class="btn btn-step" data-bet-down aria-label="Decrease bet">−</button>
-                  <span class="bet-value tabular-nums" data-bet-value>1.00</span>
-                  <button type="button" class="btn btn-step" data-bet-up aria-label="Increase bet">+</button>
+                  <button type="button" class="btn btn-step" data-bet-down data-testid="slots-bet-down-btn" aria-label="Decrease bet">−</button>
+                  <span class="bet-value tabular-nums" data-bet-value data-testid="slots-bet-value">1.00</span>
+                  <button type="button" class="btn btn-step" data-bet-up data-testid="slots-bet-up-btn" aria-label="Increase bet">+</button>
                 </div>
               </div>
 
-              <button type="button" class="btn btn-outline" data-max-bet>Max Bet</button>
+              <button type="button" class="btn btn-outline" data-max-bet data-testid="slots-max-bet-btn">Max Bet</button>
             </div>
 
             <div class="control-group control-right">
-              <button type="button" class="btn btn-autoplay" data-autoplay-btn aria-pressed="false">
+              <button type="button" class="btn btn-autoplay" data-autoplay-btn data-testid="slots-autoplay-btn" aria-pressed="false">
                 Autoplay
               </button>
-              <button type="button" class="btn btn-spin" data-spin-btn>
+              <button type="button" class="btn btn-spin" data-spin-btn data-testid="slots-spin-btn">
                 SPIN
               </button>
             </div>
           </div>
 
-          <div class="slots-odds-callout" role="note">
+          <div class="slots-odds-callout" data-testid="slots-odds-callout" role="note">
             <span class="slots-odds-arrow" aria-hidden="true">↑</span>
             <div class="slots-odds-callout-body">
               <strong>4.14% House Edge (~95.86% RTP)</strong> — Every spin loses money on average.
-              <button type="button" class="slots-odds-inline-link" data-paytable-inline-btn>
+              <button type="button" class="slots-odds-inline-link" data-paytable-inline-btn data-testid="slots-paytable-inline-btn">
                 Check Paytable / Real Odds
               </button>
               to see the exact probabilities (e.g. 5× Lucky 7 is 1 in 209,715 spins).

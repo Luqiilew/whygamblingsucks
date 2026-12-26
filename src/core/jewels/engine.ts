@@ -32,7 +32,7 @@ export const JEWELS_PAYLINES: ReadonlyArray<readonly [number, number, number, nu
   [1, 2, 2, 2, 1], // Line 9: Bottom arch
 ];
 
-export const JEWELS_BET_STEPS: readonly number[] = [0.9, 1.8, 4.5, 9, 18, 45, 90];
+export const JEWELS_BET_STEPS: readonly number[] = [0.9, 1.8, 4.5, 9, 18, 27, 45, 90];
 export const JEWELS_DEFAULT_BET = 1.8;
 
 /**

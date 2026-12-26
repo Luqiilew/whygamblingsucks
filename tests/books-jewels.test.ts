@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
+  BOOKS_BET_STEPS,
   BOOKS_PAYLINES,
   evaluateBooksGrid,
   type BooksGrid,
 } from '../src/core/books/engine.ts';
 import {
   evaluateJewelsGrid,
+  JEWELS_BET_STEPS,
   JEWELS_PAYLINES,
   type JewelsGrid,
 } from '../src/core/jewels/engine.ts';
@@ -102,5 +104,10 @@ describe('Jewels 9-line slot engine', () => {
     expect(cornerRes.euroOrigins).toEqual([[0, 0]]);
     expect(cornerRes.expandedWildPositions).toHaveLength(4);
     expect(cornerRes.expansionBounds).toEqual({ minReel: 0, maxReel: 1, minRow: 0, maxRow: 1 });
+  });
+
+  it('supports 27 total bet (3 per line) in both Books and Jewels bet steps', () => {
+    expect(BOOKS_BET_STEPS).toContain(27);
+    expect(JEWELS_BET_STEPS).toContain(27);
   });
 });

@@ -77,10 +77,10 @@ export const GAME_LIST: readonly GameMeta[] = [
     shortTag: '5×3 · 9 Lines',
     mathTrap: {
       title: 'The Expanding Wild Illusion',
-      houseEdgeLabel: '~5.5% House Edge (~94.5% RTP)',
+      houseEdgeLabel: '~5.0% House Edge (~95.0% RTP)',
       keyOdds: [
         'Pays 3–5 adjacent symbols from ANY reel on 9 lines',
-        'Single € Wild can land anywhere (~1 in 145 spins) & expands 2×2 to 3×3',
+        'Single € Wild can land anywhere (~1 in 142 spins) & expands 2×2 to 3×3',
         '5× Royal Crown: 1,000× line bet (~111× total bet)',
       ],
       trapSummary:

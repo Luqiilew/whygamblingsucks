@@ -104,16 +104,29 @@ export const JEWELS_REGULAR_SYMBOLS: readonly JewelsRegularSymbolId[] = [
 ];
 
 /**
- * Base 47-stop strips per reel (regular symbols only: 9 amethyst, 9 emerald, 8 sapphire, 8 ruby, 5 cash, 5 gold, 3 crown).
- * Exact base RTP = 70.41% + single-Euro Wild across ANY reel & row (~24.5% RTP) -> ~94.9% total RTP (~5.1% house edge).
+ * Base 47-stop strips per reel with authentic 2-3 high symbol stacks (so every symbol can land 3-high on a reel
+ * and a full 15-symbol screen is genuinely possible, matching classic Jewels 4 All).
+ * Exact symbol counts per reel: 9 amethyst, 9 emerald, 8 sapphire, 8 ruby, 5 cash, 5 gold, 3 crown.
+ * Exact base RTP = 70.41% + single-Euro Wild (~24.1% RTP) + 0.50% shared jackpots -> ~95.0% total RTP (~5.0% house edge).
  */
 const BASE_JEWELS_STRIP: readonly JewelsRegularSymbolId[] = [
-  'amethyst', 'emerald', 'sapphire', 'ruby', 'cash', 'gold', 'amethyst', 'emerald',
-  'sapphire', 'ruby', 'crown', 'amethyst', 'emerald', 'sapphire', 'ruby', 'cash',
-  'amethyst', 'emerald', 'sapphire', 'ruby', 'gold', 'amethyst', 'emerald', 'sapphire',
-  'ruby', 'crown', 'amethyst', 'emerald', 'sapphire', 'ruby', 'cash', 'gold',
-  'amethyst', 'emerald', 'sapphire', 'ruby', 'cash', 'amethyst', 'emerald', 'sapphire',
-  'ruby', 'gold', 'crown', 'amethyst', 'emerald', 'cash', 'gold',
+  'amethyst', 'amethyst', 'amethyst',
+  'emerald', 'emerald', 'emerald',
+  'sapphire', 'sapphire', 'sapphire',
+  'ruby', 'ruby', 'ruby',
+  'gold', 'gold', 'gold',
+  'amethyst', 'amethyst', 'amethyst',
+  'cash', 'cash', 'cash',
+  'emerald', 'emerald', 'emerald',
+  'crown', 'crown', 'crown',
+  'sapphire', 'sapphire', 'sapphire',
+  'ruby', 'ruby', 'ruby',
+  'gold', 'gold',
+  'amethyst', 'amethyst', 'amethyst',
+  'cash', 'cash',
+  'emerald', 'emerald', 'emerald',
+  'sapphire', 'sapphire',
+  'ruby', 'ruby',
 ];
 
 export const JEWELS_REEL_STRIPS: ReadonlyArray<ReadonlyArray<JewelsSymbolId>> = [
@@ -129,7 +142,7 @@ export const JEWELS_REEL_STRIPS: ReadonlyArray<ReadonlyArray<JewelsSymbolId>> = 
  * At most one Euro Star ever lands in a single spin, and it expands to all adjacent positions
  * (2x2 in corners, 2x3 or 3x2 on edges, 3x3 in center positions).
  */
-export const JEWELS_EURO_TRIGGER_PROBABILITY = 1 / 145;
+export const JEWELS_EURO_TRIGGER_PROBABILITY = 1 / 142;
 
 export type JewelsGrid = JewelsSymbolId[][];
 

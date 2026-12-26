@@ -9,6 +9,8 @@ import {
   evaluateJewelsGrid,
   JEWELS_BET_STEPS,
   JEWELS_PAYLINES,
+  JEWELS_REEL_STRIPS,
+  JEWELS_REGULAR_SYMBOLS,
   type JewelsGrid,
 } from '../src/core/jewels/engine.ts';
 
@@ -109,5 +111,20 @@ describe('Jewels 9-line slot engine', () => {
   it('supports 27 total bet (3 per line) in both Books and Jewels bet steps', () => {
     expect(BOOKS_BET_STEPS).toContain(27);
     expect(JEWELS_BET_STEPS).toContain(27);
+  });
+
+  it('stacks every regular symbol 3-high on all 5 Jewels reels so a full 15-symbol screen is possible', () => {
+    for (const sym of JEWELS_REGULAR_SYMBOLS) {
+      for (const strip of JEWELS_REEL_STRIPS) {
+        const len = strip.length;
+        const hasTripleStack = strip.some(
+          (_, idx) =>
+            strip[idx] === sym &&
+            strip[(idx + 1) % len] === sym &&
+            strip[(idx + 2) % len] === sym,
+        );
+        expect(hasTripleStack).toBe(true);
+      }
+    }
   });
 });

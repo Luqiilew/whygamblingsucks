@@ -146,7 +146,7 @@ function buildJewelsOddsModal(modalRoot: HTMLElement): PaytableModalController {
   return createGenericPaytableModal(modalRoot, {
     title: 'Real Odds Paytable — Slots Jewels',
     subtitleHtml:
-      'Exact base adjacent-pay probabilities across 9 fixed paylines plus Expanding € Star Wild odds. Overall RTP: <strong>~93.5%–94.0%</strong> (House Edge: <strong>~6.0%–6.5%</strong>).',
+      'Exact base adjacent-pay probabilities across 9 fixed paylines (with stacked symbols enabling full 15-symbol screens) plus Expanding € Star Wild odds. Overall RTP: <strong>~95.0%</strong> (House Edge: <strong>~5.0%</strong>).',
     cards,
     extraSectionTitle: 'Expanding € Star Wild Trigger Odds (Per Spin)',
     extraItems: [
@@ -577,11 +577,11 @@ export function createJewelsView(host: GameHost, modalRoot: HTMLElement): GameVi
           <div class="slots-odds-callout" data-testid="jewels-odds-callout" role="note">
             <span class="slots-odds-arrow" aria-hidden="true">↑</span>
             <div class="slots-odds-callout-body">
-              <strong>~6.0% House Edge (~94.0% RTP)</strong> — Fixed 9 adjacent paylines.
+              <strong>~5.0% House Edge (~95.0% RTP)</strong> — Fixed 9 adjacent paylines with stacked symbols.
               <button type="button" class="slots-odds-inline-link" data-jw-paytable-inline-btn data-testid="jewels-paytable-inline-btn">
                 Check Paytable / Real Odds
               </button>
-              to see exact probabilities (Expanding € Wild is 1 in 145 spins).
+              to see exact probabilities (Expanding € Wild is 1 in 142 spins).
             </div>
           </div>
         </div>

@@ -1302,6 +1302,26 @@ body.modal-open {
   color: #bae6fd;
 }
 
+.footer-credit {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.footer-credit a {
+  color: var(--accent-gold-bright);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 600;
+}
+
+.footer-credit a:hover {
+  color: #fef08a;
+}
+
 /* Modal: Real Odds Paytable */
 .modal-backdrop {
   position: fixed;

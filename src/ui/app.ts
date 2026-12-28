@@ -291,6 +291,9 @@ export class SlotApp {
             <span class="helpline-prefix">Need support? Free &amp; confidential help:</span>
             <span class="helpline-detail">${helplineFooterHtml}</span>
           </div>
+          <div class="footer-credit" data-testid="footer-credit">
+            Created by <a href="https://github.com/Luqiilew" target="_blank" rel="noopener noreferrer" data-testid="footer-github-link">Luqiilew</a>
+          </div>
         </footer>
       </div>
     `;

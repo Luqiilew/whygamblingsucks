@@ -1,6 +1,6 @@
 # Why Gambling Sucks?
 
-**Live App:** [https://luqilew.github.io/whygamblingsucks/](https://luqilew.github.io/whygamblingsucks/)
+**Live App:** [https://luqiilew.github.io/whygamblingsucks/](https://luqiilew.github.io/whygamblingsucks/)
 
 An educational, open-source anti-gambling math simulator designed to run as a static site on GitHub Pages. It demonstrates real casino mathematics, exact probabilities, house edges, and the psychological traps used across **9 classic gambling games**—using **100% virtual money**, **zero tracking**, and **no backend**.
 

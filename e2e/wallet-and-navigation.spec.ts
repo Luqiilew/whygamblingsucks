@@ -25,6 +25,8 @@ test.describe('Wallet, Persistence, Audio & Navigation', () => {
     await expect(page.getByTestId('educational-notice')).toBeVisible();
     await expect(page.getByTestId('crisis-warning')).toBeVisible();
     await expect(page.getByTestId('helpline-bar')).toBeVisible();
+    await expect(page.getByTestId('footer-credit')).toContainText('Created by Luqiilew');
+    await expect(page.getByTestId('footer-github-link')).toHaveAttribute('href', 'https://github.com/Luqiilew');
 
     // Cases remains first in the tab bar, while Slots Fruits opens by default
     await expect(page.getByTestId('game-switcher').locator('button').first()).toHaveAttribute(

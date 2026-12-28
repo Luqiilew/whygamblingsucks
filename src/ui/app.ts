@@ -28,7 +28,7 @@ export class SlotApp {
   private root: HTMLElement;
   private state: PersistedState;
   private sound: SoundEngine;
-  private activeGameId: GameId = 'cases';
+  private activeGameId: GameId = 'slots';
   private activeView: GameView | null = null;
   private views: Partial<Record<GameId, GameView>> = {};
   private isRoundActive = false;
@@ -96,7 +96,7 @@ export class SlotApp {
 
     this.renderShell();
     this.bindSharedEvents();
-    this.switchGame('cases', true);
+    this.switchGame('slots', true);
     this.updateSharedUi();
   }
 

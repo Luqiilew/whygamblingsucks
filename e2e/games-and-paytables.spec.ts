@@ -124,6 +124,7 @@ test.describe('Games, Controls & Real Odds Modals', () => {
   });
 
   test('displays Cases drop rates and opens a case', async ({ page }) => {
+    await page.getByTestId('game-tab-cases').click();
     await expect(page.getByTestId('cases-rates-body')).toBeVisible();
     await expect(page.getByTestId('cases-ev-summary')).toContainText('91.35% RTP');
 

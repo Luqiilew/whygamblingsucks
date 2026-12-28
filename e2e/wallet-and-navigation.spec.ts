@@ -19,17 +19,23 @@ test.describe('Wallet, Persistence, Audio & Navigation', () => {
     await page.reload();
   });
 
-  test('renders shell, notices, helpline footer, and default Cases view', async ({ page }) => {
+  test('renders shell, notices, helpline footer, and default Slots Fruits view', async ({ page }) => {
     await expect(page.getByTestId('app-shell')).toBeVisible();
     await expect(page.getByTestId('brand-title')).toContainText('WHY GAMBLING SUCKS?');
     await expect(page.getByTestId('educational-notice')).toBeVisible();
     await expect(page.getByTestId('crisis-warning')).toBeVisible();
     await expect(page.getByTestId('helpline-bar')).toBeVisible();
 
-    await expect(page.getByTestId('cases-cabinet')).toBeVisible();
+    // Cases remains first in the tab bar, while Slots Fruits opens by default
+    await expect(page.getByTestId('game-switcher').locator('button').first()).toHaveAttribute(
+      'data-testid',
+      'game-tab-cases',
+    );
+    await expect(page.getByTestId('game-tab-slots')).toHaveAttribute('aria-selected', 'true');
+    await expect(page.getByTestId('slots-cabinet')).toBeVisible();
     await expect(page.getByTestId('shared-balance')).toHaveText('0.00');
     await expect(page.getByTestId('cashout-btn')).toBeDisabled();
-    await expect(page.getByTestId('jackpots-panel')).toBeHidden();
+    await expect(page.getByTestId('jackpots-panel')).toBeVisible();
     await expect(page.getByTestId('math-trap-panel')).toBeVisible();
   });
 

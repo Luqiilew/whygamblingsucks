@@ -36,6 +36,15 @@ body {
   line-height: 1.4;
   min-height: 100%;
   overflow-x: hidden;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+}
+
+button,
+input,
+select,
+a {
+  touch-action: manipulation;
 }
 
 body.modal-open {
